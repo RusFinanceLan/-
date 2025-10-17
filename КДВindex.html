@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор Депозита</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            background-image: url('k-eqx2.jpg'); /* Указываем путь к картинке */
+            background-size: cover; /* Растягиваем картинку на весь экран */
+            background-position: center; /* Центрируем изображение */
+            background-repeat: no-repeat; /* Избегаем повторения */
+        }
+        h1 {
+            font-size: 2em;
+            color: #007bff;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Калькулятор доходности вкладов</h1>
+    <p>Введите ваши данные ниже, чтобы увидеть конечный результат</p>
+    <form id="calculatorForm">
+        <input type="number" id="initialSum" placeholder="Сумма вклада ($)" required>
+        <input type="number" id="interestRate" placeholder="Процентная ставка (%)" required>
+        <input type="number" id="years" placeholder="Срок (лет)" required>
+        <button type="submit">Рассчитать</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.querySelector("#calculatorForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // предотвратить отправку формы
+            let sum = parseFloat(document.querySelector("#initialSum").value);
+            let rate = parseFloat(document.querySelector("#interestRate").value) / 100;
+            let years = parseFloat(document.querySelector("#years").value);
+
+            // Формула сложного процента
+            let finalAmount = sum * Math.pow((1 + rate), years);
+            let earnedInterest = finalAmount - sum;
+
+            document.querySelector("#result").innerHTML = 
+                "<p>Будущая сумма: $" + finalAmount.toFixed(2) + "</p>" +
+                "<p>Полученная прибыль: $" + earnedInterest.toFixed(2) + "</p>";
+        });
+    </script>
+</body>
+</html>
